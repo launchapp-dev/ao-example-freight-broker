@@ -1,0 +1,44 @@
+{
+  "shipper": {
+    "name": "TechDistrib West Inc.",
+    "contact": "Maria Chen",
+    "phone": "323-555-0142",
+    "email": "mchen@techdistrib.com"
+  },
+  "origin": {
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90058",
+    "facility_type": "warehouse",
+    "address": "4800 S Alameda St"
+  },
+  "destination": {
+    "city": "Dallas",
+    "state": "TX",
+    "zip": "75237",
+    "facility_type": "distribution_center",
+    "address": "3200 Danieldale Rd"
+  },
+  "commodity": {
+    "description": "Consumer electronics — laptops, monitors, peripherals (palletized)",
+    "hazmat": false,
+    "temperature_controlled": false,
+    "high_value": true,
+    "declared_value": 285000
+  },
+  "weight_lbs": 42000,
+  "pallets": 22,
+  "equipment_type": "dry_van",
+  "pickup_date": "2026-04-02",
+  "delivery_date": "2026-04-05",
+  "pickup_time_window": "08:00-14:00",
+  "delivery_time_window": "07:00-17:00",
+  "special_requirements": [
+    "no_touch_freight",
+    "appointment_required_delivery",
+    "team_drivers_preferred",
+    "cargo_insurance_minimum_300000"
+  ],
+  "shipper_target_rate": 2.05,
+  "reference_number": "PO-2026-04-7821"
+}

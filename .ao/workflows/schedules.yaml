@@ -1,0 +1,10 @@
+schedules:
+  - id: daily-load-board-scan
+    cron: "0 7 * * 1-5"
+    workflow_ref: freight-brokerage
+    enabled: true
+
+  - id: weekly-carrier-performance-review
+    cron: "0 6 * * 1"
+    workflow_ref: freight-brokerage
+    enabled: true

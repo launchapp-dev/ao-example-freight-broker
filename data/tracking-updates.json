@@ -1,0 +1,59 @@
+{
+  "load_id": "LD-20260402-001",
+  "booking_reference": "BK-SBEX-20260402",
+  "updates": [
+    {
+      "event": "pickup_confirmed",
+      "timestamp": "2026-04-02T11:42:00Z",
+      "location": {"city": "Los Angeles", "state": "CA", "lat": 34.0037, "lng": -118.2074},
+      "notes": "Loaded on time. 22 pallets confirmed, BOL signed by driver Juan M. (CDL-CA-8821234)",
+      "driver_id": "DRV-JM8821234",
+      "odometer_reading": 184220
+    },
+    {
+      "event": "check_in",
+      "timestamp": "2026-04-02T18:30:00Z",
+      "location": {"city": "Blythe", "state": "CA", "lat": 33.6178, "lng": -114.5964},
+      "notes": "Routine check-in. On I-10 eastbound. No issues.",
+      "odometer_reading": 184445
+    },
+    {
+      "event": "check_in",
+      "timestamp": "2026-04-03T08:15:00Z",
+      "location": {"city": "Phoenix", "state": "AZ", "lat": 33.4484, "lng": -112.0740},
+      "notes": "Rest stop overnight in Phoenix. Resuming route.",
+      "odometer_reading": 184665
+    },
+    {
+      "event": "check_in",
+      "timestamp": "2026-04-03T15:50:00Z",
+      "location": {"city": "Tucson", "state": "AZ", "lat": 32.2226, "lng": -110.9747},
+      "notes": "Fuel stop. On schedule.",
+      "odometer_reading": 184797
+    },
+    {
+      "event": "delay_reported",
+      "timestamp": "2026-04-03T22:10:00Z",
+      "location": {"city": "El Paso", "state": "TX", "lat": 31.7619, "lng": -106.4850},
+      "notes": "Construction delay on I-10 near El Paso. Estimated 2-hour delay. New ETA 2026-04-05T14:00:00Z.",
+      "odometer_reading": 184970
+    },
+    {
+      "event": "check_in",
+      "timestamp": "2026-04-04T07:30:00Z",
+      "location": {"city": "Midland", "state": "TX", "lat": 31.9974, "lng": -102.0779},
+      "notes": "Back on schedule after El Paso delay. Making good time.",
+      "odometer_reading": 185180
+    },
+    {
+      "event": "check_in",
+      "timestamp": "2026-04-04T16:45:00Z",
+      "location": {"city": "Abilene", "state": "TX", "lat": 32.4487, "lng": -99.7331},
+      "notes": "Approaching Dallas. ETA tomorrow morning still on track.",
+      "odometer_reading": 185360
+    }
+  ],
+  "total_distance_driven": 1140,
+  "total_distance_planned": 1430,
+  "last_updated": "2026-04-04T16:45:00Z"
+}

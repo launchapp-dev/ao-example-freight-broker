@@ -1,0 +1,130 @@
+{
+  "carriers": [
+    {
+      "carrier_id": "MC-447821",
+      "carrier_name": "SunBelt Express LLC",
+      "mc_number": "MC-447821",
+      "dot_number": "DOT-2318892",
+      "scac": "SBEX",
+      "authority_status": "active",
+      "safety_rating": "Satisfactory",
+      "insurance": {
+        "cargo": 250000,
+        "liability": 1000000,
+        "expiry": "2027-01-15"
+      },
+      "equipment": ["dry_van", "reefer"],
+      "lanes": ["CA-TX", "CA-AZ", "CA-NV", "TX-LA", "TX-OK"],
+      "home_base": {"city": "Phoenix", "state": "AZ"},
+      "rate_per_mile_avg": 1.98,
+      "on_time_delivery_pct": 94.2,
+      "damage_claim_rate_pct": 0.8,
+      "communication_score": 4.2,
+      "composite_score": 88,
+      "total_loads_completed": 312,
+      "last_load_location": {"city": "Tucson", "state": "AZ"},
+      "deadhead_miles_estimate": 310
+    },
+    {
+      "carrier_id": "MC-612034",
+      "carrier_name": "Lone Star Freight Inc.",
+      "mc_number": "MC-612034",
+      "dot_number": "DOT-3104451",
+      "scac": "LSFI",
+      "authority_status": "active",
+      "safety_rating": "Satisfactory",
+      "insurance": {
+        "cargo": 350000,
+        "liability": 1000000,
+        "expiry": "2026-09-30"
+      },
+      "equipment": ["dry_van"],
+      "lanes": ["TX-CA", "TX-NM", "TX-CO", "TX-OK", "TX-AR"],
+      "home_base": {"city": "Dallas", "state": "TX"},
+      "rate_per_mile_avg": 2.12,
+      "on_time_delivery_pct": 97.1,
+      "damage_claim_rate_pct": 0.3,
+      "communication_score": 4.7,
+      "composite_score": 95,
+      "total_loads_completed": 548,
+      "last_load_location": {"city": "El Paso", "state": "TX"},
+      "deadhead_miles_estimate": 240
+    },
+    {
+      "carrier_id": "MC-389174",
+      "carrier_name": "Pacific Rim Trucking Co.",
+      "mc_number": "MC-389174",
+      "dot_number": "DOT-1872340",
+      "scac": "PRTC",
+      "authority_status": "active",
+      "safety_rating": "Satisfactory",
+      "insurance": {
+        "cargo": 300000,
+        "liability": 1000000,
+        "expiry": "2026-12-01"
+      },
+      "equipment": ["dry_van", "flatbed"],
+      "lanes": ["CA-TX", "CA-OR", "CA-WA", "CA-NV", "CA-AZ"],
+      "home_base": {"city": "Los Angeles", "state": "CA"},
+      "rate_per_mile_avg": 1.87,
+      "on_time_delivery_pct": 91.5,
+      "damage_claim_rate_pct": 1.4,
+      "communication_score": 3.8,
+      "composite_score": 82,
+      "total_loads_completed": 201,
+      "last_load_location": {"city": "Los Angeles", "state": "CA"},
+      "deadhead_miles_estimate": 15
+    },
+    {
+      "carrier_id": "MC-731502",
+      "carrier_name": "Meridian Logistics Group",
+      "mc_number": "MC-731502",
+      "dot_number": "DOT-4021875",
+      "scac": "MRLG",
+      "authority_status": "active",
+      "safety_rating": "Conditional",
+      "insurance": {
+        "cargo": 200000,
+        "liability": 1000000,
+        "expiry": "2026-06-15"
+      },
+      "equipment": ["dry_van"],
+      "lanes": ["TX-CA", "TX-NM", "TX-AZ"],
+      "home_base": {"city": "Albuquerque", "state": "NM"},
+      "rate_per_mile_avg": 1.82,
+      "on_time_delivery_pct": 86.3,
+      "damage_claim_rate_pct": 2.1,
+      "communication_score": 3.2,
+      "composite_score": 71,
+      "total_loads_completed": 89,
+      "last_load_location": {"city": "Albuquerque", "state": "NM"},
+      "deadhead_miles_estimate": 780
+    },
+    {
+      "carrier_id": "MC-558809",
+      "carrier_name": "Crossroads Interstate LLC",
+      "mc_number": "MC-558809",
+      "dot_number": "DOT-2987634",
+      "scac": "CRIL",
+      "authority_status": "active",
+      "safety_rating": "Satisfactory",
+      "insurance": {
+        "cargo": 400000,
+        "liability": 1000000,
+        "expiry": "2027-03-20"
+      },
+      "equipment": ["dry_van", "reefer"],
+      "lanes": ["CA-TX", "CA-AZ", "CA-NM", "TX-CA", "NV-TX"],
+      "home_base": {"city": "Las Vegas", "state": "NV"},
+      "rate_per_mile_avg": 2.21,
+      "on_time_delivery_pct": 96.4,
+      "damage_claim_rate_pct": 0.5,
+      "communication_score": 4.5,
+      "composite_score": 93,
+      "total_loads_completed": 427,
+      "last_load_location": {"city": "San Bernardino", "state": "CA"},
+      "deadhead_miles_estimate": 80
+    }
+  ],
+  "last_updated": "2026-03-30T00:00:00Z"
+}

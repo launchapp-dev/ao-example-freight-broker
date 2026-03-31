@@ -1,0 +1,233 @@
+phases:
+  receive-load:
+    mode: agent
+    agent: load-intake
+    directive: |
+      Validate the incoming shipment request.
+
+      Read the raw load request from data/load-request.json.
+
+      Check for:
+      - All required fields present (shipper, origin, destination, commodity, weight, dates)
+      - Valid equipment type for the commodity
+      - Feasible delivery timeline given the lane distance
+      - Legal weight limits (80,000 lbs gross vehicle weight)
+      - Special handling requirements identified
+
+      Write the validated and enriched load to data/validated-load.json.
+
+      Return a decision:
+      - "advance" — load is valid, proceed to carrier matching
+      - "rework" — load needs additional information from shipper
+      - "fail" — load cannot be serviced (impossible timeline, prohibited commodity)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  match-carriers:
+    mode: agent
+    agent: carrier-matcher
+    directive: |
+      Find and rank carrier candidates for this load.
+
+      Read data/validated-load.json for load requirements.
+      Read data/carrier-database.json for the carrier pool.
+
+      Match carriers by lane coverage, equipment type, capacity, safety rating, and insurance status.
+      Rank by rate competitiveness, on-time percentage, and proximity (deadhead miles).
+      Generate simulated rate bids from the top candidates.
+
+      Write carrier matches to data/carrier-matches.json.
+      Write rate bids to data/rate-bids.json.
+
+      This phase always advances — carrier matching results are evaluated in the negotiation phase.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  negotiate-rate:
+    mode: agent
+    agent: rate-negotiator
+    directive: |
+      Evaluate carrier bids and select the best option for this load.
+
+      Read data/validated-load.json for load details and budget.
+      Read data/carrier-matches.json for ranked carriers.
+      Read data/rate-bids.json for submitted bids.
+
+      Evaluate bids against market benchmarks and shipper budget.
+      Consider carrier reliability scores when comparing close bids.
+
+      Return a decision:
+      - "book" — acceptable rate found, carrier selected, booking confirmed
+      - "rework" — no acceptable rate from current candidates, need to re-match with broader criteria
+      - "fail" — lane has no viable carriers at any reasonable rate
+
+      If booking, write the confirmation to data/booking-confirmation.json.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  generate-bol:
+    mode: agent
+    agent: bol-generator
+    directive: |
+      Generate a Bill of Lading for the booked load.
+
+      Read data/booking-confirmation.json for carrier and rate details.
+      Read data/validated-load.json for commodity and shipment details.
+
+      Produce a complete FMCSA-compliant BOL with:
+      - BOL number, date, shipper/consignee info
+      - Carrier MC number, DOT number, SCAC code
+      - Commodity description, NMFC, freight class
+      - Weight, handling units, special instructions
+      - Declared value, hazmat info (if applicable)
+
+      Write the BOL document to documents/bill-of-lading.md.
+      Write a machine-readable record to data/bol-record.json.
+
+      This phase always advances after generating the BOL.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  track-shipment:
+    mode: agent
+    agent: shipment-tracker
+    directive: |
+      Monitor the shipment through transit milestones.
+
+      Read data/booking-confirmation.json for scheduled dates and carrier info.
+      Read data/shipment-status.json (if exists) for current state.
+      Read data/tracking-updates.json (if exists) for simulated check-in data.
+
+      Check for:
+      - Pickup confirmation (was load picked up on time?)
+      - In-transit milestones (driver check-ins on schedule?)
+      - ETA accuracy (still on track for delivery?)
+      - Exception conditions (late, off-route, missed check-in, weather delay)
+
+      Write updated status to data/shipment-status.json.
+
+      Return a decision:
+      - "delivered" — load delivered successfully at destination
+      - "exception" — an exception needs handling (delay, damage, refusal, etc.)
+      - "rework" — still in transit, simulate advancing to delivery
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  handle-exception:
+    mode: agent
+    agent: exception-handler
+    directive: |
+      Handle the shipment exception.
+
+      Read data/shipment-status.json for exception details.
+      Read data/booking-confirmation.json for carrier and load info.
+      Read data/validated-load.json for commodity value.
+
+      Determine the appropriate resolution:
+      - Minor delay: update ETA, notify parties, continue tracking
+      - Major delay: consider expedited options
+      - Damage: document and file freight claim
+      - Refusal: arrange return or hold
+      - Total loss: file claim, escalate to management
+
+      Write exception report to data/exception-report.json.
+
+      Return a decision:
+      - "resolved" — exception handled, resume shipment tracking
+      - "escalate" — unrecoverable situation, cancel the load
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  process-settlement:
+    mode: agent
+    agent: settlement-agent
+    directive: |
+      Process financial settlement for the completed load.
+
+      Read data/booking-confirmation.json for agreed rates.
+      Read data/shipment-status.json for delivery confirmation.
+      Read data/exception-report.json (if exists) for claim adjustments.
+      Read data/validated-load.json for load details.
+
+      Calculate:
+      - Carrier pay (linehaul + fuel surcharge + accessorials - deductions)
+      - Shipper invoice (carrier cost + broker margin)
+      - Broker margin amount and percentage
+      - Payment due dates based on terms
+
+      Write settlement record to data/settlement-record.json.
+
+      This phase always advances after generating the settlement.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  score-carrier:
+    mode: agent
+    agent: carrier-scorer
+    directive: |
+      Score the carrier's performance on this completed load.
+
+      Read data/booking-confirmation.json for carrier identity.
+      Read data/shipment-status.json for delivery performance.
+      Read data/exception-report.json (if exists) for issues.
+      Read data/settlement-record.json for financial performance.
+      Read data/carrier-database.json for existing scores.
+
+      Evaluate: on-time pickup, on-time delivery, damage-free, communication, rate adherence.
+      Update the carrier's rolling scorecard with new composite score.
+
+      Write scorecard to data/carrier-scorecard.json.
+
+      This is the final phase — the load lifecycle is complete.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: false
+
+  cancel-load:
+    mode: command
+    command:
+      program: bash
+      args:
+        - "-c"
+        - |
+          echo "Load cancelled for: {{subject_title}}" && \
+          python3 -c "
+          import json, datetime, os
+          load = json.load(open('data/validated-load.json')) if os.path.exists('data/validated-load.json') else {}
+          booking = json.load(open('data/booking-confirmation.json')) if os.path.exists('data/booking-confirmation.json') else {}
+          result = {
+            'status': 'cancelled',
+            'load_id': load.get('load_id', 'UNKNOWN'),
+            'timestamp': datetime.datetime.utcnow().isoformat() + 'Z',
+            'carrier': booking.get('carrier', {}).get('carrier_name', 'N/A'),
+            'reason': 'Load cancelled — no viable carriers or unrecoverable exception. See exception-report.json for details.'
+          }
+          os.makedirs('documents', exist_ok=True)
+          json.dump(result, open('documents/cancellation-notice.json', 'w'), indent=2)
+          print('Cancellation notice written to documents/cancellation-notice.json')
+          "
+      cwd_mode: task_root
+      timeout_secs: 30

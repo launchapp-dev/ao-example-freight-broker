@@ -1,0 +1,46 @@
+default_workflow_ref: freight-brokerage
+
+workflows:
+  - id: freight-brokerage
+    name: "Freight Brokerage Pipeline"
+    description: "Full freight brokerage lifecycle: load intake, carrier matching, rate negotiation, BOL generation, shipment tracking, exception handling, settlement, and carrier scoring."
+    phases:
+      - receive-load:
+          on_verdict:
+            advance:
+              target: match-carriers
+            rework:
+              target: receive-load
+            fail:
+              target: cancel-load
+          max_rework_attempts: 2
+      - match-carriers
+      - negotiate-rate:
+          on_verdict:
+            book:
+              target: generate-bol
+            rework:
+              target: match-carriers
+            fail:
+              target: cancel-load
+          max_rework_attempts: 3
+      - generate-bol
+      - track-shipment:
+          on_verdict:
+            delivered:
+              target: process-settlement
+            exception:
+              target: handle-exception
+            rework:
+              target: track-shipment
+          max_rework_attempts: 5
+      - handle-exception:
+          on_verdict:
+            resolved:
+              target: track-shipment
+            escalate:
+              target: cancel-load
+          max_rework_attempts: 2
+      - process-settlement
+      - score-carrier
+      - cancel-load
